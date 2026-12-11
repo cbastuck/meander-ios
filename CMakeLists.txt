@@ -158,6 +158,12 @@ set_target_properties(ReadymadeIOS PROPERTIES
     XCODE_ATTRIBUTE_MARKETING_VERSION       "1.0"
     XCODE_ATTRIBUTE_CURRENT_PROJECT_VERSION "1"
 
+    # Archiving (scripts/upload.sh, Product › Archive) installs the app into the
+    # archive at INSTALL_PATH. CMake leaves it empty, which gives an archive with
+    # no app in it; the extensions ship inside the app and skip install.
+    XCODE_ATTRIBUTE_INSTALL_PATH "$(LOCAL_APPS_DIR)"
+    XCODE_ATTRIBUTE_SKIP_INSTALL "NO"
+
     # Use the hand-authored Info.plist; CMake will expand $(VAR) references.
     MACOSX_BUNDLE_INFO_PLIST
         "${CMAKE_CURRENT_SOURCE_DIR}/ReadymadeIOS/Resources/Info.plist"
@@ -297,6 +303,7 @@ set_target_properties(ReadymadeShareExtension PROPERTIES
     XCODE_ATTRIBUTE_ARCHS            "arm64"
     XCODE_ATTRIBUTE_ONLY_ACTIVE_ARCH "YES"
     XCODE_ATTRIBUTE_ENABLE_BITCODE   "NO"
+    XCODE_ATTRIBUTE_SKIP_INSTALL     "YES"   # embedded in the app
 
     # Code signing: App Group entitlement so it shares the inbox with the app.
     XCODE_ATTRIBUTE_CODE_SIGN_STYLE     "Automatic"
@@ -352,6 +359,7 @@ set_target_properties(ReadymadeWidgets PROPERTIES
     XCODE_ATTRIBUTE_ARCHS            "arm64"
     XCODE_ATTRIBUTE_ONLY_ACTIVE_ARCH "YES"
     XCODE_ATTRIBUTE_ENABLE_BITCODE   "NO"
+    XCODE_ATTRIBUTE_SKIP_INSTALL     "YES"   # embedded in the app
 
     XCODE_ATTRIBUTE_CODE_SIGN_STYLE     "Automatic"
     XCODE_ATTRIBUTE_DEVELOPMENT_TEAM    ""
